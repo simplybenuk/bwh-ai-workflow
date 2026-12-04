@@ -6,7 +6,7 @@ The public name is `BWH Agent Toolkit`. The repository, marketplace, and package
 
 ## What is included
 
-The toolkit has 30 active skills split into profiles.
+The toolkit has 31 active skills split into profiles.
 
 `bwh-model-selector` is included in every profile. It delegates useful work to strictly lower model tiers, checks results, asks before higher-tier or incomparable model choices, and warns when its dated guidance is at least 60 days old. Every toolkit skill routes through this policy. Standalone tasks can use it directly; installation alone does not activate it for unrelated work outside toolkit skills.
 
@@ -29,6 +29,7 @@ The toolkit has 30 active skills split into profiles.
 - `bwh-blast-radius` maps the likely impact of a proposed change.
 - `bwh-create-verification` creates a reusable verification skill and fixture.
 - `bwh-review-architecture` reports observed architectural costs and options.
+- `bwh-security-audit` assesses repository security with threat modelling, existing scanners, source review and isolated verification.
 - `bwh-prototype` builds disposable evidence for an uncertain idea.
 - `bwh-ux-polish` improves UI/UX through scored design reviews and implementation rounds, stopping for human direction after each round.
 - `bwh-web-performance` improves loading and interaction performance using comparable measurements and traces.
