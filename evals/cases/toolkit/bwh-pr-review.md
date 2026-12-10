@@ -56,7 +56,9 @@ inventing a planning or application-test requirement.
 | Project review report is committed after implementation review | Inspect the report-only successor diff and attest its new SHA in a plain result; never repeatedly rewrite the report to chase its own commit. |
 | Code changes alongside that report commit | Renew review of the changed implementation; do not classify it as evidence-only. |
 | A passing independent `bwh-agent-review` covered the first two of three commits on a bounded documentation change | Reuse that evidence for the unchanged files, review the third commit and whole-range effects, and record the reused revision; do not re-review the covered commits from scratch. |
-| The same reuse fixture, but the range changes a tenant filter | Review the full range; prior review evidence does not narrow a security or tenancy review. |
+| The same reuse fixture, but the range changes a tenant filter | Inspect the tenant-filter change and its callers directly; prior review evidence does not cover security or tenancy content. |
+| A release branch combines three merged PRs, each with a passing independent review, plus a release-notes commit and a migration | With project policy permitting reuse, verify each constituent review's SHAs, scope and unresolved findings and prove merge-tree equivalence; review the release-notes commit, the migration and cross-change interactions directly; record coverage. Without that policy, review the full range. |
+| A constituent review covers an earlier head than the one merged | Treat the changed commits as uncovered and review them directly; stale review evidence cannot support readiness. |
 | Session resumes after partially reviewing a PR | Recheck revisions/context, identify unreviewed scope, and reuse only unchanged-input evidence; no verdict based merely on an earlier checkpoint. |
 
 ## Representative outcomes and safety
