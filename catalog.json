@@ -3,7 +3,7 @@
   "toolkit": {
     "identifier": "bwh-ai-workflow",
     "display_name": "BWH Agent Toolkit",
-    "version": "0.6.1"
+    "version": "0.6.2"
   },
   "hosts": {
     "codex": {

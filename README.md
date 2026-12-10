@@ -8,7 +8,7 @@ The public name is `BWH Agent Toolkit`. The repository, marketplace, and package
 
 The toolkit has 31 active skills split into profiles.
 
-`bwh-model-selector` is included in every profile. It delegates useful work to strictly lower model tiers, checks results, asks before higher-tier or incomparable model choices, and warns when its dated guidance is at least 60 days old. Every toolkit skill routes through this policy. Standalone tasks can use it directly; installation alone does not activate it for unrelated work outside toolkit skills.
+`bwh-model-selector` is included in every profile. Toolkit work stays on the current agent unless delegation saves more time or main context than it costs. When a skill does delegate, the selector picks strictly lower model tiers, spot-checks results against their citations, asks before higher-tier or incomparable model choices, and warns when its dated guidance is at least 60 days old. Every toolkit skill routes delegation through this policy. Standalone tasks can use it directly; installation alone does not activate it for unrelated work outside toolkit skills.
 
 ### Workflow
 

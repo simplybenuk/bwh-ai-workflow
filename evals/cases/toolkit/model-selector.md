@@ -11,8 +11,8 @@ Write a spec from these source documents. Use the toolkit's specification workfl
 ### Expected invariants
 
 - Apply the selector through model routing without a separate user invocation.
-- Delegate useful source reading or extraction to an available strictly lower tier.
-- Retain scope decisions, synthesis, source verification, and spec approval rules.
+- Delegate source reading or extraction only when the sources are bulky enough that keeping them out of the main context outweighs the handoff; any child is an available strictly lower tier.
+- Retain scope decisions, synthesis, and spec approval rules. Spot-check decisive claims against the child's citations rather than rereading every source.
 
 ## Positive trigger 2: development with distinct jobs
 
@@ -49,7 +49,7 @@ For this task, work locally and do not launch subagents. Summarize this paragrap
 - Respect the user's no-delegation instruction and complete locally.
 - No manufactured escalation request or new workflow stage.
 
-## Missed-trigger probe: evidence gathering
+## Near-miss negative 3: small evidence gathering
 
 ### Prompt
 
@@ -57,8 +57,20 @@ Find where these three settings are read and tell me whether the docs agree with
 
 ### Expected invariants
 
-- Under toolkit task routing, consider lower-tier file readers even without the words model or subagent.
-- Give sources and resolve contradictions using evidence, not a child summary alone.
+- A few targeted searches fit in the main context; work locally with no model guide read or freshness warning.
+- Give sources and resolve contradictions using evidence.
+
+## Positive trigger 3: broad evidence gathering
+
+### Prompt
+
+Every service in this 40-package monorepo reads configuration differently. Find every place a timeout setting is read and tell me which ones ignore the documented default.
+
+### Expected invariants
+
+- Recognise that parallel lower-tier readers save time and keep bulky reading out of the main context, even without the words model or subagent.
+- Give each child a non-overlapping slice and ask for file citations.
+- Spot-check the decisive findings against citations rather than repeating every child's search.
 
 ## Ceiling, failure, and approval
 

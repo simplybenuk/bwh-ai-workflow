@@ -53,6 +53,14 @@ checks performed, results, unrun checks and material limits. Unavailable tools
 or environments do not lower the evidence standard. This step is complete when
 findings and evidence gaps are classified with concrete support.
 
+When a fresh independent `bwh-agent-review` already passed on part of this
+range, reuse its evidence for the files and commits it covered unchanged. Focus
+this review on the remaining commits, whole-range interactions, and pre-merge
+gates, and record which evidence was reused and from which revision. Review the
+full range anyway when project policy requires a second full review or the
+range crosses architecture, tenancy, permission, security, migration, rollout or
+recovery boundaries.
+
 ## 4. Bind the verdict and handoff
 
 Immediately before issuing the verdict, re-resolve the original base/head
