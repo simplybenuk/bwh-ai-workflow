@@ -53,13 +53,22 @@ checks performed, results, unrun checks and material limits. Unavailable tools
 or environments do not lower the evidence standard. This step is complete when
 findings and evidence gaps are classified with concrete support.
 
-When a fresh independent `bwh-agent-review` already passed on part of this
-range, reuse its evidence for the files and commits it covered unchanged. Focus
-this review on the remaining commits, whole-range interactions, and pre-merge
-gates, and record which evidence was reused and from which revision. Review the
-full range anyway when project policy requires a second full review or the
-range crosses architecture, tenancy, permission, security, migration, rollout or
-recovery boundaries.
+Earlier independent reviews can narrow this one. Eligible sources are a
+passing `bwh-agent-review` of part of the range and, for a release assembled
+from separately reviewed changes, each constituent review when project policy
+permits that reuse. For each source, verify its immutable base, head and
+merge-base, its complete scope, and that no findings remain unresolved. For a
+release, prove merge-tree equivalence between the reviewed changes and the
+release range. Reuse evidence only for content unchanged since that review.
+
+Review directly any uncovered or changed range, cross-change interactions,
+release records and pre-merge gates. Inspect anything touching architecture,
+tenancy, permissions, security, migrations, configuration, rollout or recovery
+yourself rather than relying on earlier reviews, and review the full range
+when project policy requires a second full review. Record what was reused, from
+which revisions, and the limits of that coverage. Missing coverage cannot
+support readiness, and truncated output is not inspected evidence. Reuse never
+replaces this review's independence or the project's validation gate.
 
 ## 4. Bind the verdict and handoff
 
