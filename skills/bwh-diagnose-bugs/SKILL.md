@@ -40,6 +40,8 @@ Run the loop until it shows the reported failure. Remove inputs, callers, config
 4. Tag temporary instrumentation with a unique marker. Remove every tagged change before completion.
 5. For performance regressions, establish a measured baseline and compare profiles, query plans, timings, or versions rather than relying on general logs.
 
+After two successive fixes leave the same measured performance regression unresolved, stop making broad fixes. Before another full verification cycle, measure the phases that separate the remaining hypotheses, such as queueing, serial requests, render commits, and paint. Repeating total timings does not separate them. If you delegate this diagnosis, give the worker the raw reproduction, the revisions tried, and the measurement boundaries, without the previous author's preferred cause or patch. Resume changes from a measured explanation and a focused failing check where a test seam exists, and record the limitation where none does. Run the full required gate when the candidate is coherent. Keep any approved budget and privacy boundaries. The two-fix threshold is a policy default, not a proven optimum.
+
 Use sequential probes when independent workers are unavailable. Optional parallel investigation must not duplicate mutations, leak private evidence, or replace the shared feedback loop. If a permission or evidence question cannot use a structured question interface, ask it as a numbered plain-chat question and wait when the answer controls a write, production access, or disclosure.
 
 ## Lock down and verify

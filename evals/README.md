@@ -31,3 +31,15 @@ defects, and rework alongside time and usage. A completed implementation run
 and its fresh review provide behavioural evidence. Reading the instructions and
 predicting outcomes is only a static policy dry-run; label it accordingly and
 do not report it as proof of delivery performance.
+
+Before launching a delivery comparison, record one readiness endpoint and the
+same stopping rule for both variants. Count implementation, independent review,
+corrections, publication, and required CI through that endpoint. Report shared
+preparation and evaluation separately. Register workers before they start and
+require a usage handback from external workers; mark usage unavailable when it
+cannot be verified. If an arm stops early, receives a different budget, or lacks
+usage evidence, report incomplete outcomes and observed counts, not a
+complete-delivery saving or cost winner. Freeze the experiment at its stopping
+point and account for later completion or correction separately, without
+editing the sealed trial records. See
+`cases/evaluation/unequal-delivery-arms.md`.
