@@ -26,7 +26,9 @@ Use the formal planning path when explicitly requested, required by applicable p
 3. Implement the smallest complete change. Add or update focused tests when needed to verify the changed behaviour; preserve every project-required check.
 4. Run required validation, including real schema, access-control, rollout, or recovery checks for affected risks. Resolve failures that are in scope. Mocked evidence does not prove a live boundary is safe.
 5. Record material decisions and validation proportionally. Update existing planning or progress artifacts when required by project policy or the chosen formal workflow. Commit only with separate authority.
-6. Hand the result to a fresh independent reviewer using `bwh-agent-review`. One independent review is enough for bounded work. Reuse adequate review evidence for unchanged inputs, including in a later `bwh-pr-review`; additional review should cover a different risk, changed work, or an explicit project requirement.
+6. Hand the result to a fresh independent reviewer using `bwh-agent-review`. In the handoff, map each acceptance criterion, and each test a task outline names, to the specific test, check, or observation that proves it. Mark any with only indirect evidence or none; aggregate pass counts do not prove a specific criterion. One independent review is enough for bounded work. Reuse adequate review evidence for unchanged inputs, including in a later `bwh-pr-review`; additional review should cover a different risk, changed work, or an explicit project requirement.
+
+When fixing a review or human-testing finding, read [references/fixing-findings.md](references/fixing-findings.md) before changing code.
 
 Use stronger reasoning or additional review when the task crosses architecture, tenancy, permissions, security, migration, rollout, or recovery boundaries, or when validation repeatedly fails.
 

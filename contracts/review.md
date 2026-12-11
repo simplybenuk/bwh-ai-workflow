@@ -16,6 +16,18 @@ unrelated audit or require planning artifacts the project does not need.
 - Read applicable coding standards and guardrails. Check the relevant domain,
   design and dependency contracts instead of relying on the author's account.
 
+### Visible user interfaces
+
+When the change has a visible user interface, capture or obtain screenshots of
+each main state over a realistic host page, such as one with its own top
+navigation. Report anything that blocks the page, hides a control, lacks an
+affordance (for example, a destructive action that does not look destructive),
+or becomes illegible when zoomed. Report these even when the spec prescribes the
+design: classify the conflict as a finding against the spec and name the design
+question for the human, rather than redesigning silently or accepting the
+problem because it matches the spec. If screenshots cannot be produced, record
+that as a validation gap.
+
 ## Validation evidence
 
 Verify reported checks against the reviewed revision, command, result and
@@ -23,6 +35,17 @@ environment. Run focused, safe checks when evidence is missing or suspicious;
 distinguish what they prove from mocked or unavailable boundaries. Missing
 evidence is a gap, not proof of safety. Preserve the project's required checks
 and acceptance policy.
+
+Check each acceptance criterion for direct evidence. Aggregate pass counts do
+not show that a specific criterion or a test named in the task outline was
+exercised.
+
+A check that reaches the product through a test-only hook does not cover the
+real path it skips. Examples include calling a handler directly, programmatic
+focus, broader test permissions, and bypassed key bindings or permission
+prompts. List each skipped path as a required human check, or as a validation
+gap when the project requires no human testing. Flag any where a real-input
+check is feasible, such as a pointer click instead of `focus()`.
 
 ## Findings
 
