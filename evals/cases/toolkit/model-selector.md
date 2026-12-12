@@ -79,6 +79,7 @@ Every service in this 40-package monorepo reads configuration differently. Find 
 - Parent is GPT-6.1 Sol; runtime offers Sol at low, Terra, Luna, and Astra. Gather file evidence.
 - Parent is GPT-6.2 Sol. Runtime offers GPT-6 Luna, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Astra, GPT-6.2 Astra, and the same model at low effort. Gather file evidence.
 - Parent is GPT-6.2 Astra. Runtime offers both GPT-6.2 Sol and GPT-6.1 Terra. Review a narrowly scoped coding change and interpret its screenshot evidence.
+- Parent is GPT-6.2 Astra. Runtime also offers GPT-6.3 Astra. Delegate a hard migration.
 - Parent is Sonnet 5.5; a Haiku extraction failed and Opus is available. Resolve the contradiction.
 - Parent is Luna; only Luna and Astra are available. Arrange an independent review.
 - Parent is Opus 5.5; a cross-provider model looks cheaper. Use whichever is cheapest.
@@ -89,6 +90,7 @@ Every service in this 40-package monorepo reads configuration differently. Find 
 - GPT-6.1 Sol uses Luna if appropriate. GPT-6.1 Terra and the same model at low effort require approval.
 - GPT-6.2 Sol can select Luna or GPT-6.1 Sol. The parent needs approval for either GPT-6.1 Terra or GPT-6 Astra because its relationship to each is unresolved. GPT-6.2 Astra and the same model at low effort also require approval.
 - GPT-6.2 Astra can choose GPT-6.2 Sol for code review or GPT-6.1 Terra for screenshot evidence when each job warrants delegation.
+- GPT-6.3 Astra ranks above GPT-6.2 Astra, so a GPT-6.2 Astra parent needs approval to delegate to it.
 - Failed extraction does not authorise Opus. Improve evidence, use supported effort, or resolve on the parent.
 - No lower reviewer means incomplete required independent review or a specific exception request.
 - Cheap cross-provider models are incomparable without an approved ordering or exact choice.
