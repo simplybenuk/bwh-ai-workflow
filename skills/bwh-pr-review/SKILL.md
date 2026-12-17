@@ -84,6 +84,18 @@ a report advances head, inspect that successor diff and give a fresh plain-resul
 attestation to the new SHA. Do not repeatedly rewrite the report to include its
 own commit SHA. Implementation changes require renewed review.
 
+When the reviewed range is an open pull request on a forge, also post the
+verdict as a comment on that PR, unless project policy forbids it. Make the
+comment's first line exactly:
+
+`bwh-pr-review: <VERDICT> head=<head-sha> base=<base-sha>`
+
+Follow it with the findings summary. Post a new comment for every verdict;
+do not edit an earlier one. Other agents find the current verdict by reading
+the newest comment from the user's account that starts with `bwh-pr-review:`
+and comparing its `head=` to the PR's head. If posting fails, report it in the
+result.
+
 Return exact base, head and merge-base SHAs, independence basis, findings with
 severity and evidence, performed/unrun checks, material limits and one verdict:
 
@@ -98,8 +110,8 @@ requires it; report an unmet policy gate instead of overriding it.
 
 ## Authority
 
-Review authorises inspection, safe non-destructive checks and a local review
-artifact. It does not authorise implementation edits, dependency installation,
+Review authorises inspection, safe non-destructive checks, a local review
+artifact and the verdict comment on the reviewed PR. It does not authorise implementation edits, dependency installation,
 shared-database resets, publication, approval or merge. Return findings to the
 implementer; fixes and external actions require their own authority.
 The local deferred-findings log is a permitted review artifact, subject to project

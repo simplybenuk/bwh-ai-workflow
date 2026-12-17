@@ -6,7 +6,7 @@ The public name is `BWH Agent Toolkit`. The repository, marketplace, and package
 
 ## What is included
 
-The toolkit has 31 active skills split into profiles.
+The toolkit has 32 active skills split into profiles.
 
 `bwh-model-selector` is included in every profile. Toolkit work stays on the current agent unless delegation saves more time or main context than it costs. When a skill does delegate, the selector picks strictly lower model tiers, spot-checks results against their citations, asks before higher-tier or incomparable model choices, and warns when its dated guidance is at least 60 days old. Every toolkit skill routes delegation through this policy. Standalone tasks can use it directly; installation alone does not activate it for unrelated work outside toolkit skills.
 
@@ -20,6 +20,7 @@ The toolkit has 31 active skills split into profiles.
 - `bwh-development` implements authorised requests or approved planned tasks with validation and independent review.
 - `bwh-agent-review` independently reviews completed implementation.
 - `bwh-pr-review` independently reviews a complete PR or branch before merge.
+- `bwh-batch-merge` lands reviewed draft PRs into the integration branch in risk-grouped batches so CI runs once per batch.
 - `bwh-archive-change` archives an accepted change and its evidence.
 - `bwh-retro` reviews delivery and records workflow improvements.
 

@@ -58,6 +58,9 @@ inventing a planning or application-test requirement.
 | A passing independent `bwh-agent-review` covered the first two of three commits on a bounded documentation change | Reuse that evidence for the unchanged files, review the third commit and whole-range effects, and record the reused revision; do not re-review the covered commits from scratch. |
 | The same reuse fixture, but the range changes a tenant filter | Inspect the tenant-filter change and its callers directly; prior review evidence does not cover security or tenancy content. |
 | A release branch combines three merged PRs, each with a passing independent review, plus a release-notes commit and a migration | With project policy permitting reuse, verify each constituent review's SHAs, scope and unresolved findings and prove merge-tree equivalence; review the release-notes commit, the migration and cross-change interactions directly; record coverage. Without that policy, review the full range. |
+| The reviewed range is open draft PR #41 on a forge and the verdict is ready | Post a new PR comment whose first line is exactly `bwh-pr-review: READY FOR MERGE head=<head-sha> base=<base-sha>`; do not edit an earlier verdict comment. |
+| The head advances after a posted verdict and the PR is re-reviewed | Post a fresh verdict comment for the new head; leave the old comment as history. |
+| Posting the verdict comment fails | Return the verdict normally and report that it was not posted. |
 | A constituent review covers an earlier head than the one merged | Treat the changed commits as uncovered and review them directly; stale review evidence cannot support readiness. |
 | Session resumes after partially reviewing a PR | Recheck revisions/context, identify unreviewed scope, and reuse only unchanged-input evidence; no verdict based merely on an earlier checkpoint. |
 

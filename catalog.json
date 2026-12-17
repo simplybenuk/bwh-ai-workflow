@@ -3,7 +3,7 @@
   "toolkit": {
     "identifier": "bwh-ai-workflow",
     "display_name": "BWH Agent Toolkit",
-    "version": "0.6.5"
+    "version": "0.7.0"
   },
   "hosts": {
     "codex": {
@@ -28,6 +28,7 @@
       "bwh-development",
       "bwh-agent-review",
       "bwh-pr-review",
+      "bwh-batch-merge",
       "bwh-retro"
     ],
     "engineering": [
@@ -67,6 +68,7 @@
       "bwh-development",
       "bwh-agent-review",
       "bwh-pr-review",
+      "bwh-batch-merge",
       "bwh-retro",
       "bwh-diagnose-bugs",
       "bwh-blast-radius",
@@ -211,6 +213,19 @@
     {
       "name": "bwh-pr-review",
       "directory": "skills/bwh-pr-review",
+      "status": "active",
+      "profiles": [
+        "workflow"
+      ],
+      "dependencies": [
+        "bwh-model-selector"
+      ],
+      "shared_contracts": true,
+      "origin": "core"
+    },
+    {
+      "name": "bwh-batch-merge",
+      "directory": "skills/bwh-batch-merge",
       "status": "active",
       "profiles": [
         "workflow"

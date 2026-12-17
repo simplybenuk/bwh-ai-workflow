@@ -31,6 +31,13 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("burn", self.catalog["profiles"]["full"])
         self.assertNotIn("burn", self.catalog["profiles"]["workflow"])
 
+    def test_batch_merge_is_available_in_workflow_and_full_only(self) -> None:
+        batch = next(skill for skill in self.catalog["skills"] if skill["name"] == "bwh-batch-merge")
+        self.assertEqual(batch["profiles"], ["workflow"])
+        self.assertIn("bwh-batch-merge", self.catalog["profiles"]["workflow"])
+        self.assertIn("bwh-batch-merge", self.catalog["profiles"]["full"])
+        self.assertNotIn("bwh-batch-merge", self.catalog["profiles"]["engineering"])
+
     def test_model_selector_is_resolved_for_every_profile(self) -> None:
         from install import resolve_skills
 
