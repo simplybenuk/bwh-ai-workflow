@@ -25,8 +25,9 @@ The reviewer must be separate from the implementer and start with fresh context.
 2. Inspect the implementation and tests using the shared criteria in [review.md](../../contracts/review.md).
 3. Verify validation evidence under that contract; run focused checks when needed.
 4. Classify and support findings using that contract.
-5. Identify consequential assumptions, residual risks, and any human judgment needed. Require human output testing when project policy or those risks require it, and name the observable behaviour to check. Do not add manual testing solely because the work is complete.
-6. Decide whether the work meets the project's acceptance requirements. Adequate automated acceptance evidence can satisfy a project that permits it; label it as automated acceptance, never as human approval.
+5. When acceptance tests were written before the implementation, compare them with the version the human or the workflow accepted. Treat any weakening edit, such as a removed assertion, a loosened expectation, or a skipped test, as a blocking finding unless the human approved it.
+6. Identify consequential assumptions, residual risks, and any human judgment needed. Require human output testing when project policy or those risks require it, and name the observable behaviour to check. Do not add manual testing solely because the work is complete.
+7. Decide whether the work meets the project's acceptance requirements. Adequate automated acceptance evidence can satisfy a project that permits it; label it as automated acceptance, never as human approval.
 
 ## Stop conditions
 

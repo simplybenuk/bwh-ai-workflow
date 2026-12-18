@@ -12,7 +12,7 @@ The toolkit has 32 active skills split into profiles.
 
 ### Workflow
 
-- `bwh-adopt` installs or updates the toolkit in a project.
+- `bwh-adopt` installs or updates the toolkit in a project, and can add an optional enforcement layer of checks, hooks, CI and deny rules.
 - `bwh-ask` answers repository and workflow questions without advancing work.
 - `bwh-ideate` turns an early idea into a bounded discovery brief.
 - `bwh-spec` creates a development-ready specification for approval.
@@ -22,13 +22,13 @@ The toolkit has 32 active skills split into profiles.
 - `bwh-pr-review` independently reviews a complete PR or branch before merge.
 - `bwh-batch-merge` lands reviewed draft PRs into the integration branch in risk-grouped batches so CI runs once per batch.
 - `bwh-archive-change` archives an accepted change and its evidence.
-- `bwh-retro` reviews delivery and records workflow improvements.
+- `bwh-retro` reviews delivery and records workflow improvements, or sweeps recent merged PRs for bugs that keep getting through.
 
 ### Engineering
 
 - `bwh-diagnose-bugs` investigates failures without silently implementing a fix.
 - `bwh-blast-radius` maps the likely impact of a proposed change.
-- `bwh-create-verification` creates a reusable verification skill and fixture.
+- `bwh-create-verification` creates a project `verify` skill that runs the app from a fresh clone and checks one failure case per change.
 - `bwh-review-architecture` reports observed architectural costs and options.
 - `bwh-security-audit` assesses repository security with threat modelling, existing scanners, source review and isolated verification.
 - `bwh-prototype` builds disposable evidence for an uncertain idea.
@@ -82,6 +82,19 @@ decisions. Respect existing approved specs and non-goals in either path.
 The formal path preserves persisted specifications,
 human approval, required planning artifacts, and validation. Archive accepted
 documentation or run a retrospective only when explicitly requested.
+
+When a change alters user-visible behaviour, the agent writes outside-in
+acceptance tests before the code and does not edit them to pass. Review reads
+the project's rules from the base revision, so a change cannot weaken the
+rules it is judged by. It reports at most five style findings, and after two
+fix rounds that still turn up new blocking defects it stops for the human.
+
+Instructions are advisory: a long session can lose them, and some hosts' cloud
+threads do not load project settings. Rules that must hold belong in checks
+that run anyway. `bwh-adopt` offers an optional enforcement layer for hosts
+that have one: a check script, a stop hook, CI, code owners, review
+instructions and deny rules, plus the branch-protection and personal-settings
+steps for you to apply.
 
 Projects remain authoritative for schemas, domain rules, validation, acceptance,
 and release policy. Implementation authority does not grant separate commit,

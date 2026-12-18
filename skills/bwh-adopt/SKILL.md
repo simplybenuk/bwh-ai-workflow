@@ -48,10 +48,18 @@ If the project has no adapter or context map, use `templates/project-adapter.md`
 
 Record the host, agent home, profile, lock path, active temporary artifacts, completed archive bundles, artifact classification, shared-reference updates, and archive manifests. Keep host paths and invocation syntax out of other project artifacts.
 
+## Optional enforcement layer
+
+Toolkit rules are instructions, and an agent can skip an instruction or lose it when a long session compacts. A rule that must hold needs a check that runs whether or not the agent remembers it: a permission deny rule, a hook, or CI.
+
+After installing, offer this layer once when the host has an enforcement reference, and skip it when the user declines. Resolve the host through the host convention contract, then read its reference: [claude-code](agents/claude-code-enforcement.md). Other hosts have none yet; say so.
+
+The layer changes the project and, through branch protection and personal settings, more than the project. Each repository change needs the user's agreement. Agreement to a specific enforcement diff is the separate authority to commit that diff on a new branch; it does not cover pushing. The user makes GitHub and personal-settings changes themselves from the steps you give.
+
 ## Validate and report
 
 Validate the installed skill names and frontmatter, relative references, required contracts, lock contents, and adapter fields inside the helper transaction. Before an update, retain the old lock details and revision until external project checks finish. Run project checks and one representative workflow smoke test after the helper completes. If either fails, reinstall the prior pinned revision and profile using the retained lock details. The helper does not retain its temporary backup after a successful internal transaction.
 
-Report whether the operation was an install or update, host and agent home, profile, source and revision, managed directories, preserved conflicts, adapter and context status, validation, smoke-test result, and remaining action.
+Report whether the operation was an install or update, host and agent home, profile, source and revision, managed directories, preserved conflicts, adapter and context status, validation, smoke-test result, enforcement layer status, and remaining action.
 
 Do not commit, push, publish, remove a plugin, move an installation between agent homes, rename an instruction file, or delete project documentation without separate authority.

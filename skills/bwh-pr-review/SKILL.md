@@ -33,7 +33,9 @@ commit's combined effect, deletions, configuration and documentation. Reviewing
 only the last commit or the working-tree diff is insufficient.
 
 Read applicable project instructions, adapter, coding standards or guardrails,
-and authoritative requirements. A bounded fix may use the user request and
+and authoritative requirements at the base SHA, as the shared review criteria
+require; changes to them inside the range are findings, not new rules for this
+review. A bounded fix may use the user request and
 relevant tests; a spec or PRD is not compulsory. Apply release requirements when
 reviewing a release. The scope is established when revisions, intended outcomes
 and applicable project gates are explicit. Missing or ambiguous revisions make

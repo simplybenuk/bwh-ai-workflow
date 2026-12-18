@@ -92,12 +92,20 @@ a passing review.
 ## Grouping
 
 Fewer batches save more CI; smaller batches make failures cheaper to isolate
-and keep one risky change from blocking safe ones. Balance the two:
+and keep one risky change from blocking safe ones. Balance the two.
 
-- **Low risk**: documentation, copy, tests only, and isolated UI or feature
+Start from the risky paths the project lists in its adapter, or in the forge's
+code-owner file when the adapter names none. Read the list at the target tip,
+not from any PR, so a PR that edits the list cannot lower its own tier. A PR that touches one is elevated
+risk whatever its description says. Your reading of the diff can raise a PR's
+risk but never lower it below that list. The list was written before the PR
+existed; a description is the author's own account.
+
+- **Low risk**: documentation, copy, ordinary tests, and isolated UI or feature
   code touching no shared module. Put them together in one batch.
-- **Elevated risk**: database migrations, authentication and permissions,
-  security, dependency or lockfile changes, CI or build configuration,
+- **Elevated risk**: files that decide what passes, such as acceptance tests,
+  check scripts and agent hooks or settings; database migrations,
+  authentication and permissions, security, dependency or lockfile changes, CI or build configuration,
   environment configuration, and shared core modules or public interfaces.
   Each goes in a small batch with low-risk PRs that do not touch the same
   area, or alone when its failure would be hard to separate from others. Two

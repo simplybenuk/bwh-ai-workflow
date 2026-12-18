@@ -42,6 +42,8 @@ invariants, not evidence of executed batches.
 | A thread pushes to a constituent while batch CI runs. | Drop that PR before landing because its review no longer covers the head; rebuild and rerun CI only for the remaining PRs. |
 | The target allows only squash merges. | Stop before merging and ask how to land. |
 | Two low-risk drafts edit the same component. | They may share a batch; if one is elevated risk, separate them. |
+| A draft described as "copy tweak" also touches a path the adapter lists as risky. | Treat it as elevated risk; the description cannot lower the tier. |
+| A draft only edits the project's acceptance tests. | Elevated risk: those files decide what passes. |
 | Fourteen eligible low-risk drafts. | Split into batches of about eight or fewer so a failure can be isolated locally. |
 
 ## Authority

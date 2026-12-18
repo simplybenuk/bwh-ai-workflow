@@ -23,6 +23,8 @@ A project may host more than one agent. Treat each host as a separate install ta
 | Cursor | `.cursor/` | `AGENTS.md` or a project rule selected by the user | `.cursor-plugin/plugin.json` | `/bwh-<skill>` |
 | Other or unknown | ask | ask | none | host default |
 
+Claude Code recognises a project skill named `verify` and reminds the agent to follow it before committing; `bwh-create-verification` uses that name on every host so the generated skill stays portable. Enforcement (deny rules, hooks, and CI) is host-specific; `bwh-adopt` keeps each host's guidance in its `agents/` folder.
+
 For Cursor, prefer an existing `AGENTS.md`. If only project rules exist, ask which rule owns toolkit pointers before editing one. Do not invent a rule filename.
 
 ## Layout invariants

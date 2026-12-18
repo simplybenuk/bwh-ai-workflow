@@ -1,5 +1,7 @@
 # Project Context
 
+Record only what an agent cannot learn by reading the code, such as where a source of truth lives, a service nothing in the code references, or the exact validation command. Point to documents rather than summarising them, so this file does not go stale.
+
 ## Identity and product purpose
 
 - Vision:

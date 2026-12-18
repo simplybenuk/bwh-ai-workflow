@@ -40,6 +40,9 @@
 - PRD/task schema:
 - Progress log:
 - Review artifact location and format:
+- Review instructions file (what failure means here, what to check where bugs appeared before):
+- Risky paths that always need elevated review:
+- Acceptance tests that agents must not edit to make a change pass:
 - Independent PR review evidence and revision-validity policy:
 - Acceptance policy, including automated acceptance and required human judgment:
 - Human output-testing evidence location and format:
