@@ -18,7 +18,7 @@ Apply `../../contracts/context-loading.md`, `../../contracts/autonomy.md`, and t
 3. Map the source of truth for each rule. Keep one authoritative copy. Point to shared rules instead of restating them.
 4. Separate ordered actions from reference material. Keep steps prominent. Move material needed by only one branch into a directly linked reference.
 5. End each procedural step with a checkable completion condition. Make the condition demanding enough to prevent a plausible partial result from passing.
-6. Prune cached facts the agent can cheaply read from the environment. Remove stale, duplicated, irrelevant, and behaviorally inert instructions.
+6. Prune cached facts the agent can cheaply read from the environment. Remove stale, duplicated, irrelevant, and behaviorally inert instructions, and fixes for past model mistakes that the current model no longer makes. Re-audit an instruction set after a model change.
 7. Evaluate routing and behavior with positive triggers, negative triggers, missed triggers, and representative outcomes. Include authority and reduced-capability cases.
 8. Report what changed, what remains authoritative, and which behavior still lacks evidence.
 
@@ -30,6 +30,10 @@ Read [references/review-checklist.md](references/review-checklist.md) when audit
 - Write a pointer that names both the material and the distinct conditions that require it. Collapse synonyms that describe the same branch.
 - Co-locate a concept's definition, constraints, and exceptions. Avoid chains of references more than one hop deep.
 - Phrase the desired action directly. Use prohibitions only for hard safety boundaries, paired with the safe action.
+- Give each rule its reason, so the agent can tell where it applies and where it does not. Write emphasis as a plain sentence: capitals and words like "important" make current models apply a rule too broadly.
+- Do not ask for more effort or thoroughness in instructions; the host's reasoning-effort setting controls that.
+- An instruction is advisory and can be lost when a long session compacts its context. When a rule must never be broken, recommend enforcing it with a permission deny rule, a hook, or a CI check, and keep one plain sentence in the instructions too.
+- Leave out what a tool already checks, such as formatting, and descriptions of code the agent can read, such as folder layouts, which go stale.
 - Preserve project vocabulary and existing instruction precedence. Report conflicts rather than silently choosing a winner.
 - Do not place secrets, private history, transient machine facts, or raw conversation content in agent instructions.
 

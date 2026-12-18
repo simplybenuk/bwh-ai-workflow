@@ -1,6 +1,6 @@
 ---
 name: bwh-retro
-description: Review how a delivered change was executed, propose durable improvements to the project's agent instructions or to the workflow toolkit, and record them where the project already captures actions. Use only when the human asks for a retro, a post-mortem, or what could be done better next time, which often follows archiving an accepted change. Do not use to review a work product for defects, which bwh-agent-review owns, or to audit a toolkit installation, which bwh-skills-audit owns.
+description: Review how a delivered change was executed, propose durable improvements to the project's agent instructions or to the workflow toolkit, and record them where the project already captures actions. Use only when the human asks for a retro, a post-mortem, or what could be done better next time, which often follows archiving an accepted change, or asks which bugs keep getting through across recent merged pull requests. Do not use to review a work product for defects, which bwh-agent-review owns, or to audit a toolkit installation, which bwh-skills-audit owns.
 ---
 
 # Retro
@@ -30,7 +30,9 @@ Do not start one because a change finished, because a review
 closed, or because one of the signals below looks present.
 
 A retro needs a finished change with a durable record. If the work left no
-review history, no commit history and no progress log, say so and stop.
+review history, no commit history and no progress log, say so and stop. A
+recurring-defect sweep needs merged pull requests with readable review history
+instead; see below.
 
 ## Never edit an instruction
 
@@ -89,6 +91,26 @@ record long before anyone names it.
 
 Absence of a signal is a finding too. Record what you checked and found clean.
 
+## Recurring-defect sweep
+
+Use this mode when the human asks which problems keep getting through, rather
+than about one change. It reviews many changes at once, so it finds patterns a
+single retro cannot.
+
+1. Read the review comments and reverts on the last 50 merged pull requests, or
+   the number the human names. Use the forge's read-only interface; if it is
+   unavailable, say so and stop.
+2. Find the problems that came up in at least two of them. Group by the kind of
+   defect, not by wording.
+3. Check each against the project's existing checks and review-instructions
+   file. Drop the ones they already cover.
+4. For each remaining problem, propose the strongest fix that can catch it: a
+   test, then a lint rule, then one line for the review-instructions file when
+   neither can. Link the pull requests behind it.
+
+Return the list as proposals; the rules below on recording, never editing an
+instruction, and stopping when nothing recurs still apply.
+
 ## Classify each lesson by where it would be read again
 
 - **This project's agent instructions**, when the rule is specific to this
@@ -97,6 +119,8 @@ Absence of a signal is a finding too. Record what you checked and found clean.
   Name the skill or contract, and whether the change is a new rule, a sharpened
   trigger, or a removal.
 - **Work rather than a rule**, when the lesson needs something built or fixed.
+  Prefer this when a test, lint rule, or other check can catch the problem: a
+  check runs every time, while an instruction can be skipped.
 
 Prefer amending an existing instruction to adding one. Context spent on every
 run is the scarcest thing you are proposing to consume, so a rule that applies
