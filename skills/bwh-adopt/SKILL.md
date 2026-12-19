@@ -54,7 +54,7 @@ Toolkit rules are instructions, and an agent can skip an instruction or lose it 
 
 After installing, offer this layer once when the host has an enforcement reference, and skip it when the user declines. Resolve the host through the host convention contract, then read its reference: [claude-code](agents/claude-code-enforcement.md). Other hosts have none yet; say so.
 
-The layer changes the project and, through branch protection and personal settings, more than the project. Each repository change needs the user's agreement. Agreement to a specific enforcement diff is the separate authority to commit that diff on a new branch; it does not cover pushing. The user makes GitHub and personal-settings changes themselves from the steps you give.
+The layer changes the project and, through branch protection and personal settings, more than the project. Each repository change needs the user's agreement. Agreement to a specific enforcement diff is the separate authority to commit that diff on a new branch; it does not cover pushing, which needs session authority or a standing grant under the autonomy contract. Add or widen a standing grant only on the user's explicit instruction. The user makes GitHub and personal-settings changes themselves from the steps you give.
 
 ## Validate and report
 
