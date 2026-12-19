@@ -42,7 +42,7 @@ the condition and consequence, evidence and uncertainty, why deferral is
 reasonable, a source or location, a trigger for revisiting, and status (open,
 resolved or no longer relevant). Revisit relevant entries when working in that
 area; update their status or promote them to an issue when warranted and
-authorised. Do not create GitHub issues automatically.
+authorised. Create GitHub issues only with authority, which a standing project grant under the autonomy contract can provide.
 
 Do not log unsupported speculation or routine choices. A log is not a waiver
 for requirements, required evidence, or serious security, tenancy, permission,

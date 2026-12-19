@@ -30,6 +30,9 @@
 - Data handling:
 - Scope exclusions:
 - External-write approvals:
+- Standing authority (see the autonomy contract): routine actions agents take without asking, such as committing and pushing work branches, opening draft pull requests, posting review verdicts, or filing follow-up issues:
+- Required reviewer model, effort and fallback agents launch without asking:
+- Actions reserved for the human:
 
 ## Planning and delivery
 
