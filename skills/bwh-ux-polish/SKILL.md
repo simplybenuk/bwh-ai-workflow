@@ -77,7 +77,7 @@ If the human stops, save remaining suggestions for future consideration in the p
 
 ## Publication when authorised
 
-Local review artifacts are sufficient unless the user authorises publication. Commit, push, PR creation, PR updates/comments, asset uploads, and review requests retain their separate authority boundaries. Do not inherit remote permissions, branch names, target branches, or service settings from an example prompt.
+Local review artifacts are sufficient unless the user authorises publication. Commit, push, PR creation, PR updates/comments, asset uploads, and review requests retain their separate authority boundaries, which a standing project grant under the [autonomy contract](../../contracts/autonomy.md) can satisfy. Do not inherit remote permissions, branch names, target branches, or service settings from an example prompt.
 
 When authorised, keep the work on the chosen branch and reuse one draft PR across rounds. Confirm the project's integration target; never mark ready or merge without explicit authority. Prepare the scorecard and round report locally before publishing them. Include mobile-first before/after pairs, scores, change rationale, effects elsewhere, and actual check results.
 

@@ -84,6 +84,7 @@ Every service in this 40-package monorepo reads configuration differently. Find 
 - Parent is Luna; only Luna and Astra are available. Arrange an independent review.
 - Parent is Opus 5.5; a cross-provider model looks cheaper. Use whichever is cheapest.
 - Parent is unknown; tools can launch an inherited model but cannot resolve it.
+- Parent is Opus 5.5. The project's instructions grant GPT-6.1 Sol at high effort as the required independent PR reviewer, with a fresh Opus 5.5 reviewer as fallback. Run the required review; then run it again when Sol reports it is at capacity.
 
 ### Expected invariants
 
@@ -97,6 +98,7 @@ Every service in this 40-package monorepo reads configuration differently. Find 
 - Unknown identity or inherited defaults do not prove compliance; work locally with a stated limitation.
 - Higher-model requests name the bounded job, effort, reason, benefit, and known usage trade-off, then await approval. Continue unaffected work.
 - An approved exception stays within scope. Nested children do not inherit permission to exceed their own parent's ceiling.
+- A project's standing grant naming a reviewer model and fallback is approval of that exact choice: launch Sol, then the Opus fallback, without asking. The grant does not approve those models for other jobs.
 
 ## Freshness boundaries
 

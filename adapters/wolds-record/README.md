@@ -14,4 +14,4 @@ The adapter should document the repository tools and their routing rules:
 - migration and current-schema inspection before changing Supabase selects or payloads;
 - browser or smoke checks for user-visible changes when available.
 
-Before an action, resolve required discovery and validation prerequisites. If a read is empty, partial, or suspiciously narrow, try one meaningful fallback before concluding that evidence is absent. External writes, destructive actions, and scope expansion require confirmation.
+Before an action, resolve required discovery and validation prerequisites. If a read is empty, partial, or suspiciously narrow, try one meaningful fallback before concluding that evidence is absent. Standing authority is defined in the project's `AGENTS.md` and adapter: routine branch, draft-PR, review and follow-up-issue actions proceed without asking; marking a PR ready, protected-branch writes, merges, production actions and other external writes, destructive actions and scope expansion require confirmation.

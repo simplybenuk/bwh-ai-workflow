@@ -1,6 +1,6 @@
 {
   "name": "bwh-ai-workflow",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "BWH Agent Toolkit for product discovery, software delivery, engineering analysis, verification, and technical authoring.",
   "author": {
     "name": "Simply Ben",

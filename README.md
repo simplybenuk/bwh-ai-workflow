@@ -97,8 +97,11 @@ instructions and deny rules, plus the branch-protection and personal-settings
 steps for you to apply.
 
 Projects remain authoritative for schemas, domain rules, validation, acceptance,
-and release policy. Implementation authority does not grant separate commit,
-push, publication, review-request, or merge authority.
+and release policy. Implementation authority alone does not grant commit,
+push, publication, review-request, or merge authority. A project can grant
+standing authority for named routine actions and approved reviewer models in
+its instruction file or adapter, so agents act on them without asking; see
+`contracts/autonomy.md`.
 
 ## Hosts
 
